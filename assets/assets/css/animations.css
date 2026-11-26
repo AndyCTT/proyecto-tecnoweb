@@ -1,0 +1,260 @@
+/* Programa: assets/assets/css/animations.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+
+
+:root {
+  --anim-duration-fast: 0.25s;
+  --anim-duration-normal: 0.5s;
+  --anim-duration-slow: 0.85s;
+  --anim-ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --anim-ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 194, 48, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(242, 194, 48, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 194, 48, 0);
+  }
+}
+
+@keyframes pulseCyan {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 181, 216, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(0, 181, 216, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 181, 216, 0);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35) rotate(-5deg); }
+  65% { transform: scale(0.9) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes spotlightDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(12px, -8px) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes spinSmooth {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate__animated {
+  animation-duration: var(--anim-duration-normal);
+  animation-fill-mode: both;
+}
+
+.animate__animated.animate__fast {
+  animation-duration: var(--anim-duration-fast);
+}
+
+.animate__animated.animate__slow {
+  animation-duration: var(--anim-duration-slow);
+}
+
+.animate__fadeIn {
+  animation-name: fadeIn;
+  animation-timing-function: ease-out;
+}
+
+.animate__fadeInUp {
+  animation-name: fadeInUp;
+  animation-timing-function: var(--anim-ease-smooth);
+}
+
+.animate__fadeInDown {
+  animation-name: fadeInDown;
+  animation-timing-function: var(--anim-ease-smooth);
+}
+
+.animate__zoomIn {
+  animation-name: zoomIn;
+  animation-timing-function: var(--anim-ease-smooth);
+}
+
+.animate__pulse {
+  animation-name: pulseGlow;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+.animate__delay-100ms { animation-delay: 0.1s; }
+.animate__delay-200ms { animation-delay: 0.2s; }
+.animate__delay-300ms { animation-delay: 0.3s; }
+.animate__delay-400ms { animation-delay: 0.4s; }
+.animate__delay-500ms { animation-delay: 0.5s; }
+
+.badge-pulse {
+  animation: pulseGlow 2.2s infinite;
+}
+
+.badge-pulse-cyan {
+  animation: pulseCyan 2.4s infinite;
+}
+
+.shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    #F2C230 0%,
+    #FFF4D0 45%,
+    #F2C230 70%,
+    #D4A017 100%
+  );
+  background-size: 200% auto;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: goldShimmer 4s linear infinite;
+}
+
+.card-lift-hover {
+  transition: transform 0.3s var(--anim-ease-smooth), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-lift-hover:hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.teatro-float {
+  animation: floatSubtle 3s ease-in-out infinite;
+}
+
+.modal-animated,
+.modal-backdrop:not(.is-hidden) .auth-card,
+.modal-backdrop:not(.is-hidden) .modal-box {
+  animation: modalPop 0.38s var(--anim-ease-smooth) forwards;
+}
+
+.backdrop-animated,
+.modal-backdrop:not(.is-hidden) {
+  animation: backdropFadeIn 0.3s ease-out forwards;
+}
+
+.btn-fav.animate-pop {
+  animation: heartPop 0.45s ease-out;
+}
+
+.teatro-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3.5px solid rgba(242, 194, 48, 0.2);
+  border-top-color: var(--color-ucb-dorado, #F2C230);
+  border-radius: 50%;
+  animation: spinSmooth 0.9s linear infinite;
+  margin: 20px auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

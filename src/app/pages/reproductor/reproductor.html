@@ -1,0 +1,24 @@
+<!-- Programa: src/app/pages/reproductor/reproductor.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<div class="cinema-mode-container">
+  <div class="player-topbar">
+    <a routerLink="/catalogo" class="btn-back">← Salir del Modo Teatro</a>
+    <h2 class="playing-title" *ngIf="obra">{{ obra.titulo }}</h2>
+  </div>
+
+  <div class="video-wrapper">
+    <video
+      #videoPlayer
+      controls
+      autoplay
+      playsinline
+      poster="/img/placeholder-banner.svg">
+      <source [src]="obra?.video_url" type="video/mp4" />
+      <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+      Tu navegador no soporta video HTML5.
+    </video>
+  </div>
+
+  <div class="player-info" *ngIf="obra">
+    <p>Dirección: {{ obra.director }} · Clasificación: {{ obra.clasificacion }} · Sistema de telemetría activo.</p>
+  </div>
+</div>

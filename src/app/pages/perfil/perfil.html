@@ -1,0 +1,75 @@
+<!-- Programa: src/app/pages/perfil/perfil.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<app-header></app-header>
+
+<main class="perfil-page">
+  <div class="perfil-card" *ngIf="usuario">
+    <div class="avatar-box">
+      <span class="avatar-large">👤</span>
+    </div>
+    <div class="user-details">
+      <h1>{{ usuario.nombre }}</h1>
+      <p class="user-email">{{ usuario.email }} · Rol: <strong>{{ usuario.rol }}</strong></p>
+      <span class="badge-status">Membresía Activa (Platea Estudiantil)</span>
+    </div>
+  </div>
+
+  <section class="perfil-tabs">
+    <div class="tab-buttons">
+      <button [class.active]="tabActiva === 'favoritos'" (click)="tabActiva = 'favoritos'">
+        ♥ Mis Favoritos ({{ favoritos.length }})
+      </button>
+      <button [class.active]="tabActiva === 'historial'" (click)="tabActiva = 'historial'">
+        🎭 Historial ({{ obrasAsistidas.length }})
+      </button>
+      <button [class.active]="tabActiva === 'boletos'" (click)="tabActiva = 'boletos'">
+        🎟️ Mis boletos ({{ misBoletos.length }})
+      </button>
+    </div>
+
+    <div class="tab-content" *ngIf="tabActiva === 'favoritos'">
+      <div class="obras-grid" *ngIf="favoritos.length > 0; else noFavs">
+        <app-obra-card *ngFor="let o of favoritos" [obra]="o" [esFavorito]="true"></app-obra-card>
+      </div>
+      <ng-template #noFavs>
+        <p class="empty-msg">No has añadido obras a tu lista de favoritos aún.</p>
+      </ng-template>
+    </div>
+
+    <div class="tab-content" *ngIf="tabActiva === 'historial'">
+      <div *ngIf="obrasAsistidas.length > 0; else noHistorial" style="display:flex; flex-direction:column; gap:12px;">
+        <div *ngFor="let item of obrasAsistidas" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+          <div>
+            <strong style="color:#F8FAFC; font-size:15px;">{{ item.titulo }}</strong>
+            <div style="font-size:12px; color:#F2C230; margin-top:3px;" *ngIf="item.asiento">
+              Butaca: {{ item.asiento }}
+            </div>
+          </div>
+          <span style="font-size:11.5px; color:#4ade80; font-weight:600; background:rgba(74,222,128,0.12); padding:4px 10px; border-radius:12px;">Asistida</span>
+        </div>
+      </div>
+      <ng-template #noHistorial>
+        <p class="empty-msg">Aún no tienes obras registradas en tu historial de asistencia.</p>
+      </ng-template>
+    </div>
+
+    <div class="tab-content" *ngIf="tabActiva === 'boletos'">
+      <div *ngIf="misBoletos.length > 0; else noBoletos" style="display:flex; flex-direction:column; gap:12px;">
+        <div *ngFor="let b of misBoletos" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(242,194,48,0.28); border-radius:10px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="color:#F8FAFC; font-size:15px;">🎟️ {{ b.obra }}</strong>
+            <div style="font-size:12px; color:#F2C230; margin-top:3px;">
+              Código: {{ b.codigo }} · Butaca: {{ b.butaca }}
+            </div>
+            <div style="font-size:11.5px; color:#94A3B8; margin-top:2px;">{{ b.funcion }} · {{ b.sala }}</div>
+          </div>
+          <span style="font-size:11.5px; color:#F2C230; font-weight:700; background:rgba(242,194,48,0.12); padding:4px 10px; border-radius:12px;">{{ b.estado }}</span>
+        </div>
+      </div>
+      <ng-template #noBoletos>
+        <p class="empty-msg">Aún no tienes boletos adquiridos para obras teatrales.</p>
+      </ng-template>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

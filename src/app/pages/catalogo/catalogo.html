@@ -1,0 +1,87 @@
+<!-- Programa: src/app/pages/catalogo/catalogo.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<app-header></app-header>
+
+<main class="catalogo-page">
+  <div class="catalogo-header">
+    <h1>Catálogo de Obras Teatrales</h1>
+    <p>Explora producciones teatrales contemporáneas y clásicas de la comunidad universitaria.</p>
+  </div>
+
+  
+  <section class="filtros-container">
+    <div class="buscador-box">
+      <span class="lupa">🔍</span>
+      <input
+        type="text"
+        [(ngModel)]="terminoBusqueda"
+        (input)="buscar()"
+        placeholder="Buscar título"
+        aria-label="Buscar obra"
+      />
+    </div>
+
+    <div class="categorias-chips">
+      <button
+        class="chip"
+        [class.active]="categoriaSeleccionada === 'todos'"
+        (click)="filtrarPorCategoria('todos')">
+        Todos
+      </button>
+      <button
+        *ngFor="let cat of categorias"
+        class="chip"
+        [class.active]="categoriaSeleccionada === cat.slug"
+        (click)="filtrarPorCategoria(cat.slug)">
+        {{ cat.nombre }}
+      </button>
+    </div>
+  </section>
+
+  
+  <section class="catalogo-grid-section">
+    <div *ngIf="cargando" class="estado-cargando">Cargando obras teatrales...</div>
+
+    <div *ngIf="!cargando && obras.length === 0" class="estado-vacio">
+      <p>No se encontraron obras para los criterios seleccionados.</p>
+    </div>
+
+    <div class="obras-grid" *ngIf="!cargando && obras.length > 0" [@listAnimation]="obras.length">
+      <app-obra-card *ngFor="let obra of obras" [obra]="obra" (verResenas)="abrirResenas($event)" class="card-lift-hover"></app-obra-card>
+    </div>
+  </section>
+</main>
+
+
+<div *ngIf="obraResenasSeleccionada as obra" (click)="cerrarResenas()" style="position:fixed; inset:0; z-index:2000; background:rgba(5,8,18,0.82); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+  <div (click)="$event.stopPropagation()" style="background:#0F172A; border:2px solid #F2C230; border-radius:16px; max-width:640px; width:100%; max-height:88vh; overflow-y:auto; padding:1.6rem; color:#F8FAFC; position:relative;">
+    <button type="button" (click)="cerrarResenas()" style="position:absolute; top:14px; right:16px; background:none; border:none; color:#94A3B8; font-size:22px; cursor:pointer;">✕</button>
+    <h2 style="margin:0 0 4px; font-size:1.35rem;">⭐ Reseñas: {{ obra.titulo }}</h2>
+    <p style="margin:0 0 1rem; color:#94A3B8; font-size:13px;">Dir. {{ obra.director }} · {{ obra.duracion_min }} min</p>
+
+    <div *ngIf="resenasVisibles.length === 0" style="padding:1.2rem; text-align:center; color:#94A3B8; border:1px dashed rgba(255,255,255,0.12); border-radius:10px; margin-bottom:1rem;">
+      Aún no hay reseñas publicadas para esta obra.
+    </div>
+
+    <div *ngFor="let r of resenasVisibles" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:12px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+        <strong style="color:#F2C230; font-size:13px;">{{ r.autor }}</strong>
+        <span style="color:#F2C230; font-size:13px;">★ {{ r.calificacion }}/5</span>
+      </div>
+      <p style="margin:0; font-size:13px; color:#CBD5E1;">{{ r.comentario }}</p>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; margin-top:1rem;">
+      <strong style="display:block; margin-bottom:8px; font-size:13.5px; color:#F8FAFC;">Dejar tu reseña:</strong>
+      <div *ngIf="errorAccionDenegada" style="background:rgba(239,68,68,0.15); border:1.5px solid #EF4444; border-radius:10px; padding:12px 14px; margin-bottom:10px;">
+        <strong style="color:#FCA5A5; font-size:14px; display:block; margin-bottom:3px;">🚫 Acción denegada</strong>
+        <span style="color:#F8FAFC; font-size:12.5px;">{{ errorAccionDenegada }}</span>
+      </div>
+      <textarea [(ngModel)]="nuevoComentario" placeholder="Escribe tu comentario sobre la obra..." style="width:100%; min-height:72px; background:#131B2E; border:1px solid rgba(255,255,255,0.18); color:#F8FAFC; border-radius:8px; padding:10px; box-sizing:border-box;"></textarea>
+      <button type="button" (click)="publicarComentario()" style="margin-top:8px; background:#F2C230; color:#0B1020; font-weight:700; border:none; padding:9px 16px; border-radius:8px; cursor:pointer; font-size:13px;">
+        ⭐ Publicar Comentario
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,94 @@
+/* Programa: assets/assets/css/tokens.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+
+  
+  --ucb-azul:   #005289;
+  --ucb-dorado: #F2C230;
+  --ucb-cian:   #00B5D8;
+
+  
+  --bg:               #F4F8FC;
+  --surface:          #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-subtle:   #F0F5FA;
+  --surface-glass:    rgba(6, 23, 42, .84);
+
+  
+  --text:       #101E39;
+  --text-muted: #64758F;
+  --border:     #E0EAF3;
+  --link:       #005289;
+  --primary:    #005289;
+
+  
+  --accent:        #F2C230;
+  --accent-hover:  #FFD84A;
+  --gold-gradient: linear-gradient(135deg, #FFDB61 0%, #F2C230 100%);
+  --blue-gradient: linear-gradient(105deg, #0067A9 0%, #003C70 100%);
+  --on-accent:     #091626;
+
+  
+  --shadow-sm:   0 2px 10px rgba(19, 46, 78, .05);
+  --shadow-md:   0 8px 25px rgba(9, 39, 71, .10);
+  --shadow-lg:   0 18px 45px rgba(5, 25, 45, .20);
+  --shadow-gold: 0 6px 20px rgba(242, 194, 48, .24);
+
+  
+  --r-sm:   9px;
+  --r-md:   14px;
+  --r-lg:   22px;
+  --r-xl:   27px;
+  --r-pill: 999px;
+
+  
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem;
+  --sp-4: 1rem;   --sp-5: 1.5rem; --sp-6: 2rem;
+  --sp-7: 3rem;   --sp-8: 4rem;
+
+  
+  --fs-xs:   .74rem;
+  --fs-sm:   .86rem;
+  --fs-md:   1rem;
+  --fs-lg:   1.16rem;
+  --fs-xl:   1.75rem;
+  --fs-2xl:  clamp(1.8rem, 3vw, 2.35rem);
+  --fs-hero: clamp(3.7rem, 7vw, 6.5rem);
+
+  --font-ui:      'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Playfair Display', Georgia, serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --ease:   cubic-bezier(.2, .75, .2, 1);
+  --t-fast: .18s;
+  --t-med:  .32s;
+
+  --container: 1280px;
+  --header-h:  72px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  
+  --bg:               #081527;
+  --surface:          #11233C;
+  --surface-elevated: #152943;
+  --surface-subtle:   #1A3049;
+  --surface-glass:    rgba(4, 14, 29, .90);
+
+  --text:       #F4F7FF;
+  --text-muted: #B1BED2;
+  --border:     rgba(255, 255, 255, .13);
+  --link:       #60C8EC;
+  --primary:    #1279B8;
+
+  --accent:       #F2C230;
+  --accent-hover: #FFD84A;
+
+  --shadow-sm:  0 3px 12px rgba(0, 0, 0, .22);
+  --shadow-md:  0 12px 32px rgba(0, 0, 0, .27);
+  --shadow-lg:  0 28px 55px rgba(0, 0, 0, .48);
+}

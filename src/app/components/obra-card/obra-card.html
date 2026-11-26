@@ -1,0 +1,24 @@
+<!-- Programa: src/app/components/obra-card/obra-card.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<article class="obra-card">
+  <div class="card-media">
+    <img [src]="obra.poster_url" [alt]="obra.titulo" (error)="$any($event.target).src='images/placeholder-poster.svg'" />
+    <span class="badge-clasificacion">{{ obra.clasificacion }}</span>
+    <button class="btn-fav" [class.active]="esFavorito" (click)="onToggle($event)" title="Favorito">
+      ♥
+    </button>
+  </div>
+  <div class="card-content">
+    <div class="card-meta">
+      <span class="duracion">{{ obra.duracion_min }} min</span>
+      <span class="anio">{{ obra.anio_estreno }}</span>
+    </div>
+    <h3 class="card-title">{{ obra.titulo }}</h3>
+    <p class="card-director">Dir. {{ obra.director }}</p>
+    <p class="card-sinopsis">{{ obra.sinopsis }}</p>
+    <div class="card-actions">
+      <button type="button" class="btn-reservar" (click)="onReservar($event)" style="background:#F2C230; color:#0B1020; font-weight:700; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:12px;">🎟️ Reservar Plaza</button>
+      <button type="button" class="btn-resenas" (click)="onVerResenas($event)" title="Ver reseñas y calificaciones" style="background:rgba(255,255,255,0.06); color:#F8FAFC; font-weight:600; border:1px solid rgba(255,255,255,0.22); padding:6px 10px; border-radius:6px; cursor:pointer; font-size:12px;">⭐ Reseñas</button>
+      <a [routerLink]="['/reproductor', obra.id_obra]" class="btn-play">▶ Ver Obra</a>
+    </div>
+  </div>
+</article>

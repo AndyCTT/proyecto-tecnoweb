@@ -1,0 +1,110 @@
+/* Programa: src/app/components/header/header.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.navbar-teatro {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 56px;
+  min-height: 56px;
+  box-sizing: border-box;
+  background: rgba(11, 16, 32, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 1.5rem;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.brand-gold {
+  color: #F2C230;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #94A3B8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #F2C230;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #F8FAFC;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.btn {
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #005289;
+  color: #fff !important;
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0B1020;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

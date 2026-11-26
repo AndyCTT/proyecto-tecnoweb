@@ -1,0 +1,49 @@
+/* Programa: src/app/pages/obra-detalle/obra-detalle.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.detalle-page { max-width: 1100px; margin: 3rem auto; padding: 0 1.5rem; }
+.detalle-hero {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 2.5rem;
+}
+.poster-box img {
+  width: 100%;
+  border-radius: 12px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.badge-clasif {
+  background: #005289;
+  color: #fff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.info-box h1 { font-size: 2.4rem; color: #F8FAFC; margin: 0.8rem 0 0.4rem; }
+.director-line { color: #F2C230; font-size: 1rem; margin-bottom: 1.2rem; }
+.meta-pills { display: flex; gap: 1rem; margin-bottom: 1.5rem; color: #94A3B8; font-size: 0.9rem; }
+.sinopsis-text { font-size: 1.05rem; line-height: 1.7; color: #CBD5E1; margin-bottom: 2rem; }
+.detalle-actions { display: flex; gap: 1rem; }
+.btn-ver-obra {
+  background: #F2C230;
+  color: #0B1020;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-volver {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+@media (max-width: 768px) {
+  .detalle-hero { grid-template-columns: 1fr; }
+}

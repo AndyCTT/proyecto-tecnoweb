@@ -1,0 +1,59 @@
+/* Programa: src/app/pages/catalogo/catalogo.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.catalogo-page { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+.catalogo-header { text-align: center; margin-bottom: 2.5rem; }
+.catalogo-header h1 { font-size: 2.2rem; color: #F8FAFC; margin-bottom: 0.5rem; }
+.catalogo-header p { color: #94A3B8; font-size: 1rem; }
+.filtros-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+.buscador-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+.buscador-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #F8FAFC;
+  width: 100%;
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+.categorias-chips {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94A3B8;
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover, .chip.active {
+  background: #005289;
+  border-color: #00B5D8;
+  color: #F8FAFC;
+}
+.obras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.8rem;
+}
+.estado-cargando, .estado-vacio {
+  text-align: center;
+  padding: 3rem;
+  color: #94A3B8;
+  font-size: 1.1rem;
+}

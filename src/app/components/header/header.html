@@ -1,0 +1,54 @@
+<!-- Programa: src/app/components/header/header.html | Utilidad: Módulo componente de la plataforma Primer Acto. -->
+<header class="navbar-teatro">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-brand">
+      <div class="brand-icon-wrapper" style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:rgba(0,82,137,0.15); border:1px solid rgba(242,194,48,0.4); margin-right:12px; padding:2px; flex-shrink:0;">
+        <img src="assets/images/logo-ucb.png" alt="Escudo Oficial Universidad Católica Boliviana San Pablo" class="brand-logo" style="width:28px; height:28px; object-fit:contain;">
+      </div>
+      <div style="margin-left:4px; display:inline-flex; flex-direction:column;">
+        <span class="brand-title">Primer Acto <span class="brand-gold">UCB</span></span>
+        <span style="font-size:10px; color:#94A3B8; font-weight:normal; line-height:1.1;">Universidad Católica Boliviana "San Pablo"</span>
+      </div>
+    </a>
+
+    <div class="navbar-clock" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3px 12px; background:rgba(255,255,255,0.04); border:1px solid rgba(242,194,48,0.25); border-radius:8px; line-height:1.2; user-select:none;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#F2C230; letter-spacing:1px;">{{ horaActual }}</span>
+      <span style="font-size:10px; color:#94A3B8; text-transform:capitalize;">{{ fechaActual }}</span>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Abrir menú">
+      ☰
+    </button>
+
+    <nav class="nav-links" [class.open]="menuAbierto">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="menuAbierto = false">Inicio</a>
+      <a routerLink="/catalogo" routerLinkActive="active" (click)="menuAbierto = false">Catálogo</a>
+      <a routerLink="/calendario" routerLinkActive="active" (click)="menuAbierto = false">Calendario</a>
+      <a routerLink="/suscripcion" routerLinkActive="active" (click)="menuAbierto = false">Planes</a>
+
+      
+      <ng-container *ngIf="authService.usuario$ | async as usuario; else authButtons">
+        <div class="user-session">
+          <div class="user-avatar-circle">
+            {{ usuario.nombre.substring(0, 2).toUpperCase() }}
+          </div>
+          <span class="user-name">{{ usuario.nombre }}</span>
+          <span class="user-role-badge" style="font-size:11px; padding:2px 8px; border-radius:12px; background:rgba(242,194,48,0.15); color:#F2C230; font-weight:600; white-space:nowrap;">
+            {{ usuario.tipo_usuario || (usuario.rol === 'director' ? '🎭 Director' : (usuario.email.includes('@ucb.edu.bo') ? '🎓 Univ. UCB' : '👤 Regular')) }}
+          </span>
+          <button type="button" class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+        </div>
+      </ng-container>
+
+      <ng-template #authButtons>
+        <a routerLink="/login" class="btn btn-login" (click)="menuAbierto = false" aria-label="Iniciar sesión en Primer Acto">
+          <svg class="login-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Ingresar</span>
+        </a>
+      </ng-template>
+    </nav>
+  </div>
+</header>

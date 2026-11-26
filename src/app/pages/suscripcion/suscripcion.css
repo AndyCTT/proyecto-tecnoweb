@@ -1,0 +1,180 @@
+/* Programa: src/app/pages/suscripcion/suscripcion.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.suscripcion-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+.planes-header { text-align: center; margin-bottom: 3rem; }
+.planes-header h1 { font-size: 2.2rem; color: #F8FAFC; margin-bottom: 0.5rem; }
+.planes-header p { color: #94A3B8; }
+.planes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.plan-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+}
+.plan-card.destacado {
+  border-color: #F2C230;
+  background: rgba(242, 194, 48, 0.05);
+}
+.badge-recomendado {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: #F2C230;
+  color: #0B1020;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+.plan-card h3 { font-size: 1.4rem; color: #F8FAFC; margin: 0 0 1rem; }
+.precio { font-size: 2.5rem; font-weight: 800; color: #F2C230; margin-bottom: 1rem; }
+.moneda { font-size: 1rem; color: #94A3B8; font-weight: 400; }
+.desc { color: #94A3B8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.beneficios { list-style: none; padding: 0; margin: 0 0 2rem; font-size: 0.95rem; color: #CBD5E1; }
+.beneficios li { margin-bottom: 0.6rem; }
+.btn-seleccionar {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #005289;
+  background: #005289;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.checkout-section {
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+}
+.checkout-section h2 { color: #F8FAFC; margin-bottom: 1.5rem; }
+.metodos-pago { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+.btn-pagar {
+  background: #F2C230;
+  color: #0B1020;
+  padding: 0.8rem 2.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.alerta-exito { color: #4ade80; padding: 2rem; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.5rem;
+}
+.alerta-modal-card {
+  background: #111827;
+  border: 2px solid #F2C230;
+  border-radius: 18px;
+  padding: 2.2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.9), 0 0 35px rgba(242,194,48,0.25);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #94A3B8;
+  font-size: 24px;
+  cursor: pointer;
+}
+.modal-close:hover { color: #fff; }
+.alerta-icono {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(242, 194, 48, 0.15);
+  border: 2px solid #F2C230;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 32px;
+}
+.alerta-modal-card h2 {
+  color: #F8FAFC;
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+.alerta-plan-badge {
+  background: rgba(242,194,48,0.08);
+  border: 1px solid rgba(242,194,48,0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 1rem 0;
+}
+.alerta-plan-badge span {
+  display: block;
+  font-size: 11.5px;
+  color: #94A3B8;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.alerta-plan-badge strong {
+  color: #F2C230;
+  font-size: 1.15rem;
+}
+.alerta-modal-card p {
+  color: #CBD5E1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+.alerta-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.btn-alerta-login {
+  background: linear-gradient(135deg, #F2C230, #D4A017);
+  color: #0B1020;
+  font-weight: 800;
+  padding: 13px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: block;
+}
+.btn-alerta-reg {
+  background: rgba(255,255,255,0.08);
+  color: #F8FAFC;
+  padding: 11px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: block;
+}
+.btn-alerta-cancel {
+  background: transparent;
+  color: #94A3B8;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-alerta-cancel:hover { color: #fff; }

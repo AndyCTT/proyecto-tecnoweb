@@ -1,0 +1,103 @@
+<!-- Programa: src/app/pages/calendario/calendario.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<app-header></app-header>
+
+<main class="calendario-page">
+  <section class="calendario-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">CARTELERA Y FUNCIONES EN VIVO</p>
+        <h1 class="section-title">Calendario de Obras Teatrales</h1>
+        <p class="section-sub">
+          Consulta las fechas oficiales en que se presentan las obras teatrales registradas en Teatro UCB. Visualiza en este calendario cuándo se efectúa la obra que reservaste con tu butaca confirmada.
+        </p>
+      </div>
+
+      <div class="view-toggles">
+        <button type="button" class="btn" [class.btn--gold]="vistaActual === 'mes'" [class.btn--outline]="vistaActual !== 'mes'" (click)="cambiarVista('mes')">
+          📅 Vista Mensual
+        </button>
+        <button type="button" class="btn" [class.btn--gold]="vistaActual === 'lista'" [class.btn--outline]="vistaActual !== 'lista'" (click)="cambiarVista('lista')">
+          📋 Lista de Funciones
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="calendario-reservas-box animate__animated animate__fadeInUp" *ngIf="reservasUsuario.length > 0">
+      <div class="reservas-box-header">
+        <div class="reservas-box-title">
+          <span class="icon">🎟️</span>
+          <div>
+            <h3>Tus Obras Reservadas en este Calendario</h3>
+            <p>Funciones con butaca preferencial asegurada</p>
+          </div>
+        </div>
+        <span class="badge badge--gold">{{ reservasUsuario.length }} {{ reservasUsuario.length === 1 ? 'PLAZA RESERVADA' : 'PLAZAS RESERVADAS' }}</span>
+      </div>
+
+      <div class="calendario-reservas-cards-grid">
+        <div class="calendario-reserva-card card-lift-hover" *ngFor="let res of reservasUsuario">
+          <div class="reserva-card-inner">
+            <span class="badge-confirmado">RESERVA CONFIRMADA</span>
+            <h4>{{ res.obra }}</h4>
+            <div class="reserva-fecha">📅 {{ res.funcion }}</div>
+            <div class="reserva-butaca">💺 Butaca: <strong>{{ res.butaca }}</strong></div>
+            <div class="reserva-sala">📍 {{ res.sala }}</div>
+            <div class="reserva-codigo">Ticket: {{ res.codigo }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="calendario-header-bar">
+      <div class="calendario-nav-month">
+        <button type="button" class="btn btn--outline" (click)="cambiarMes(-1)">◀ Anterior</button>
+        <h3 class="calendario-mes-titulo">{{ getNombreMes() }}</h3>
+        <button type="button" class="btn btn--outline" (click)="cambiarMes(1)">Siguiente ▶</button>
+      </div>
+
+      <div class="chips-container">
+        <button type="button" class="chip" [class.is-active]="filtroCategoria === 'todos'" (click)="filtroCategoria = 'todos'">Todas las Obras</button>
+        <button type="button" class="chip" [class.is-active]="filtroCategoria === 'solo_reservas'" (click)="filtroCategoria = 'solo_reservas'">⭐ Mis Obras Reservadas</button>
+        <button type="button" class="chip" [class.is-active]="filtroCategoria === 'drama'" (click)="filtroCategoria = 'drama'">Drama</button>
+        <button type="button" class="chip" [class.is-active]="filtroCategoria === 'comedia'" (click)="filtroCategoria = 'comedia'">Comedia</button>
+        <button type="button" class="chip" [class.is-active]="filtroCategoria === 'musical'" (click)="filtroCategoria = 'musical'">Musical</button>
+      </div>
+    </div>
+
+    
+    <div class="funciones-lista-grid">
+      <article class="funcion-card card-lift-hover" *ngFor="let fn of getFuncionesFiltradas()" [class.is-user-reserved]="tieneReservaEnFecha(fn.fecha)">
+        <div class="funcion-fecha-box">
+          <div class="mes">{{ fn.fecha.startsWith('2026-11') ? 'NOV' : 'DIC' }} 2026</div>
+          <div class="dia">{{ fn.fecha.substring(8, 10) }}</div>
+          <div class="hora">⏰ {{ fn.hora }} HRS</div>
+        </div>
+
+        <div class="funcion-info">
+          <div class="reserva-badge-pill" *ngIf="tieneReservaEnFecha(fn.fecha) as r">
+            🎟️ TU PLAZA RESERVADA · Butaca: {{ r.butaca }} · Código: {{ r.codigo }}
+          </div>
+          <div class="funcion-meta">
+            <span class="badge badge--blue">{{ fn.categoriaNombre }}</span>
+            <span>📍 {{ fn.sala }}</span>
+          </div>
+          <h3 class="funcion-titulo">{{ fn.titulo }}</h3>
+          <p class="funcion-desc">{{ fn.fecha_texto }} · Acceso Preferencial con Membresía</p>
+        </div>
+
+        <div class="funcion-actions">
+          <button type="button" class="btn btn--gold" *ngIf="tieneReservaEnFecha(fn.fecha)">
+            ✓ Reserva Confirmada
+          </button>
+          <a routerLink="/catalogo" class="btn btn-auth-submit" *ngIf="!tieneReservaEnFecha(fn.fecha)">
+            🎟️ Reservar Plaza
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

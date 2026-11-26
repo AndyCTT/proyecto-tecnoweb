@@ -1,0 +1,31 @@
+/* Programa: src/app/components/footer/footer.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.footer-teatro {
+  background: #070B16;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3rem 1.5rem 1.5rem;
+  margin-top: 4rem;
+  color: #94A3B8;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+.footer-col h3 { color: #F2C230; margin-bottom: 0.8rem; font-size: 1.2rem; }
+.footer-col h4 { color: #F8FAFC; margin-bottom: 0.8rem; font-size: 1rem; }
+.footer-col p { font-size: 0.88rem; line-height: 1.5; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
+.footer-col ul li { margin-bottom: 0.4rem; }
+.footer-col a { color: #94A3B8; text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: #00B5D8; }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748B;
+}

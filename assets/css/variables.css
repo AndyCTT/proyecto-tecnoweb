@@ -1,0 +1,14 @@
+/* Programa: assets/css/variables.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+:root {
+  --color-ucb-azul: #005289;
+  --color-ucb-dorado: #F2C230;
+  --color-ucb-cian: #00B5D8;
+  --color-fondo-oscuro: #0B1020;
+  --color-fondo-card: rgba(255, 255, 255, 0.05);
+  --color-borde: rgba(255, 255, 255, 0.1);
+  --color-texto-principal: #F8FAFC;
+  --color-texto-secundario: #94A3B8;
+  --radio-borde: 12px;
+  --fuente-base: 'Inter', sans-serif;
+  --fuente-mono: 'JetBrains Mono', monospace;
+}

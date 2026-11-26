@@ -1,0 +1,19 @@
+/* Programa: assets/assets/css/reset.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background var(--t-med), color var(--t-med);
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); line-height: 1.1; }
+img, video { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; border: none; }
+a { color: var(--link); text-decoration: none; }
+ul { list-style: none; }
+input, textarea, select { font-family: inherit; }

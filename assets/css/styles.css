@@ -1,0 +1,9 @@
+/* Programa: assets/css/styles.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+@import './tokens.css';
+@import './reset.css';
+@import './layout.css';
+@import './components.css';
+@import './views.css';
+@import './animations.css';
+@import './legacy-styles.css';
+@import './landing.css';

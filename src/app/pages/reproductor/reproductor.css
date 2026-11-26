@@ -1,0 +1,44 @@
+/* Programa: src/app/pages/reproductor/reproductor.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.cinema-mode-container {
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.player-topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: rgba(11, 16, 32, 0.9);
+}
+.btn-back {
+  color: #F2C230;
+  text-decoration: none;
+  font-weight: 600;
+}
+.playing-title {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0;
+}
+.video-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+}
+.video-wrapper video {
+  width: 100%;
+  max-width: 1200px;
+  max-height: 75vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 82, 137, 0.3);
+}
+.player-info {
+  text-align: center;
+  padding: 1rem;
+  color: #64748B;
+  font-size: 0.85rem;
+}

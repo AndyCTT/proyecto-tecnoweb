@@ -1,0 +1,67 @@
+/* Programa: assets/css/landing.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+
+@import './animations.css';
+
+
+.hero-teatro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.65) contrast(1.1);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(11, 16, 32, 0.4) 0%, rgba(11, 16, 32, 0.88) 100%);
+  z-index: 1;
+}
+
+.compuerta-portal-wrapper {
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.compuerta-portal {
+  position: relative;
+  width: 320px;
+  height: 380px;
+  border-radius: 180px 180px 16px 16px;
+  overflow: hidden;
+  border: 3px solid var(--color-ucb-dorado, #F2C230);
+  box-shadow: 0 0 35px rgba(242, 194, 48, 0.35);
+  background: #080C18;
+}
+
+.compuerta-hoja {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 50%, #450A0A 100%);
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 3;
+}
+
+.compuerta-hoja--izq {
+  left: 0;
+  transform-origin: left center;
+}
+
+.compuerta-hoja--der {
+  right: 0;
+  transform-origin: right center;
+}
+
+.compuerta-portal-wrapper:hover .compuerta-hoja--izq,
+.compuerta-portal-wrapper.is-open .compuerta-hoja--izq {
+  transform: scaleX(0.08);
+}
+
+.compuerta-portal-wrapper:hover .compuerta-hoja--der,
+.compuerta-portal-wrapper.is-open .compuerta-hoja--der {
+  transform: scaleX(0.08);
+}

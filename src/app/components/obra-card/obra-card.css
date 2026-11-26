@@ -1,0 +1,116 @@
+/* Programa: src/app/components/obra-card/obra-card.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.obra-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.obra-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  border-color: rgba(242, 194, 48, 0.3);
+}
+.card-media {
+  position: relative;
+  aspect-ratio: 2/3;
+  background: #131B2E;
+  overflow: hidden;
+}
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.obra-card:hover .card-media img {
+  transform: scale(1.05);
+}
+.badge-clasificacion {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(11, 16, 32, 0.8);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #F8FAFC;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.btn-fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(11, 16, 32, 0.7);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.btn-fav.active { color: #f87171; }
+.card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-meta {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.75rem;
+  color: #94A3B8;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 0.4rem;
+}
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin: 0 0 0.3rem;
+}
+.card-director {
+  font-size: 0.8rem;
+  color: #F2C230;
+  margin: 0 0 0.6rem;
+}
+.card-sinopsis {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  line-height: 1.4;
+  margin: 0 0 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn-detalle, .btn-play {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-detalle {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+}
+.btn-play {
+  background: #005289;
+  color: #fff;
+}

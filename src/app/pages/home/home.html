@@ -1,0 +1,84 @@
+<!-- Programa: src/app/pages/home/home.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<app-header></app-header>
+
+<main class="home-page">
+  
+  <section class="hero-section hero-container-spacious" id="hero">
+    
+    <video
+      #videoHero
+      id="bg-video"
+      class="bg-video hero-video-bg"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      src="assets/video/hero-teatro-ucb.mp4"
+      poster="https://lh3.googleusercontent.com/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy"
+      aria-hidden="true">
+      <source src="assets/video/hero-teatro-ucb.mp4" type="video/mp4">
+      <source src="video/hero-teatro-ucb.mp4" type="video/mp4">
+      <source src="https://drive.usercontent.google.com/download?id=1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy&export=download" type="video/mp4">
+      <source src="https://drive.google.com/uc?export=download&id=1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy" type="video/mp4">
+    </video>
+    
+    <div class="capa hero-video-overlay" aria-hidden="true"></div>
+
+    <div class="hero-flex-layout">
+      <div class="hero-container">
+        <span class="badge-estelar">★ TU ESCENARIO DIGITAL · CARTELERA ONLINE</span>
+        <h1 class="hero-title">El teatro se vive<br><em style="color:#F2C230; font-style:normal;">en cada historia.</em></h1>
+        <p class="hero-sinopsis">Descubre nuevas obras, encuentra tus favoritas y continúa disfrutando donde lo dejaste. Conectamos a la comunidad universitaria con las mejores producciones de artes escénicas.</p>
+      </div>
+
+      
+      <div class="hero-visual">
+        <a routerLink="/catalogo" class="compuerta-portal-wrapper" title="Pasa el cursor para abrir el telón e ingresar al Catálogo Teatral" aria-label="Telón del Teatro UCB. Pasa el cursor para abrirlo e ingresar al Catálogo Teatral">
+          <div class="art-arch compuerta-portal">
+            <div class="compuerta-escenario">
+              <div class="escenario-glow"></div>
+              <span class="escenario-badge">CARTELERA ACTIVA</span>
+              <div class="escenario-icono">🎭</div>
+              <strong class="escenario-titulo">ENTRAR AL<br>CATÁLOGO</strong>
+            </div>
+
+            
+            <div class="telon-bambalinon">
+              <div class="telon-fleco-dorado"></div>
+            </div>
+
+            
+            <div class="compuerta-hoja compuerta-hoja--izq">
+              <div class="telon-pliegues"></div>
+              <div class="telon-abrazadera telon-abrazadera--izq">
+                <div class="telon-cordon"></div>
+                <div class="telon-borla"></div>
+              </div>
+            </div>
+
+            
+            <div class="compuerta-hoja compuerta-hoja--der">
+              <div class="telon-pliegues"></div>
+              <div class="telon-abrazadera telon-abrazadera--der">
+                <div class="telon-cordon"></div>
+                <div class="telon-borla"></div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="membresia-promo">
+    <div class="promo-content">
+      <h2>🎭 Acceso Total con tu Cuenta Institucional</h2>
+      <p>Disfruta de obras teatrales completas, telemetría de reproducción y conversatorios exclusivos para la comunidad UCB.</p>
+      <a routerLink="/suscripcion" class="btn-promo">Conoce los Planes</a>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

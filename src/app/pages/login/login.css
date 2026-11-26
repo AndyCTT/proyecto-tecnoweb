@@ -1,0 +1,250 @@
+/* Programa: src/app/pages/login/login.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+.auth-page-main {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: radial-gradient(circle at 50% 20%, rgba(0, 82, 137, 0.15) 0%, rgba(11, 16, 32, 0) 70%);
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card {
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+.auth-icon-badge {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+
+.auth-title {
+  color: #F8FAFC;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  color: #94A3B8;
+  font-size: 0.92rem;
+  text-align: center;
+  margin: 0 0 1.8rem;
+  line-height: 1.5;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  color: #CBD5E1;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 100%;
+  background: #0B1020;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #F8FAFC;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #F2C230;
+  box-shadow: 0 0 0 3px rgba(242, 194, 48, 0.2);
+}
+
+.btn-auth-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #005289 0%, #00B5D8 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-auth-submit:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.3rem 0;
+  color: #64748B;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-divider span {
+  padding: 0 12px;
+}
+
+.btn-guest-access {
+  width: 100%;
+  background: rgba(242, 194, 48, 0.08);
+  border: 1px solid rgba(242, 194, 48, 0.4);
+  color: #F2C230;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-guest-access:hover {
+  background: rgba(242, 194, 48, 0.16);
+  border-color: #F2C230;
+}
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-switch-text {
+  color: #94A3B8;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.auth-link {
+  color: #F2C230;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.alerta-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.4rem;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 1.5rem;
+}
+
+.alert-card {
+  max-width: 440px;
+  border: 2px solid #F2C230;
+  text-align: center;
+  animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.alert-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.alert-title {
+  color: #F8FAFC;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 0.8rem;
+}
+
+.alert-msg {
+  color: #CBD5E1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 0.6rem;
+}
+
+.alert-highlight {
+  color: #F2C230;
+  word-break: break-all;
+}
+
+.alert-submsg {
+  color: #94A3B8;
+  font-size: 0.88rem;
+  margin: 0 0 1.6rem;
+}
+
+.alert-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #94A3B8;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}

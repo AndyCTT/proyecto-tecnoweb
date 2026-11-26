@@ -1,0 +1,7 @@
+/* Programa: src/app/app.component.css | Utilidad: Módulo componente de la plataforma Teatro UCB. */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: var(--color-fondo-oscuro, #0B1020);
+}

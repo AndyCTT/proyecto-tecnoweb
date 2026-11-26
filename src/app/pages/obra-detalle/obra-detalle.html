@@ -1,0 +1,30 @@
+<!-- Programa: src/app/pages/obra-detalle/obra-detalle.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<app-header></app-header>
+
+<main class="detalle-page" *ngIf="obra">
+  <div class="detalle-hero">
+    <div class="poster-box">
+      <img [src]="obra.poster_url" [alt]="obra.titulo" (error)="$any($event.target).src='img/placeholder-poster.svg'" />
+    </div>
+    <div class="info-box">
+      <span class="badge-clasif">{{ obra.clasificacion }}</span>
+      <h1>{{ obra.titulo }}</h1>
+      <p class="director-line">Dirigido por <strong>{{ obra.director }}</strong> · Texto de <em>{{ obra.dramaturgo || 'Dominio Público' }}</em></p>
+
+      <div class="meta-pills">
+        <span>⏱ {{ obra.duracion_min }} minutos</span>
+        <span>🏛 {{ obra.sala_original || 'Teatro UCB' }}</span>
+        <span>📅 Estreno {{ obra.anio_estreno }}</span>
+      </div>
+
+      <p class="sinopsis-text">{{ obra.sinopsis }}</p>
+
+      <div class="detalle-actions">
+        <a [routerLink]="['/reproductor', obra.id_obra]" class="btn-ver-obra">▶ Iniciar Reproducción</a>
+        <a routerLink="/catalogo" class="btn-volver">← Volver al Catálogo</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

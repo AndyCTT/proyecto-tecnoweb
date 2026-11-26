@@ -1,0 +1,23 @@
+{
+  "name": "teatro-ucb-backend",
+  "version": "3.0.0",
+  "description": "API REST — Plataforma de Streaming Teatral UCB (Express + PostgreSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start":   "node server.js",
+    "dev":     "node --watch server.js",
+    "test":    "node --test \"test/*.test.js\"",
+    "migrate": "node ../database/migrate.js",
+    "seed":    "node ../database/migrate.js --seed"
+  },
+  "keywords": ["streaming", "teatro", "ucb", "express", "postgresql"],
+  "author":   "Dylan Ortuno — Equipo Teatro UCB",
+  "license":  "ISC",
+  "dependencies": {
+    "cors":         "^2.8.5",
+    "dotenv":       "^16.4.5",
+    "express":      "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg":           "^8.11.5"
+  }
+}

@@ -1,0 +1,29 @@
+# Enlace Oficial de Video — Teatro UCB Plataforma de Streaming Teatral
+# Tecnologías Web I [SIS-214] · Universidad Católica Boliviana "San Pablo"
+# Implementación inspirada en el tutorial: https://youtu.be/PMm7T9jXWYA
+
+Tutorial de Referencia:
+https://youtu.be/PMm7T9jXWYA ("Cómo poner video de fondo en una página web [Fácil]" por Emprinnos)
+- Estructura implementada: Contenedor (#hero) con position: relative y overflow: hidden
+- Video (#bg-video): position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; object-fit: cover
+- Capa de filtro (.capa): position: absolute; background-color: #1c1c1d; opacity: 0.5; mix-blend-mode: overlay; z-index: 2
+
+Archivos Locales Descargados:
+- src/app/video/hero-teatro-ucb.mp4 (2.34 MB)
+- public/video/hero-teatro-ucb.mp4 (2.34 MB)
+- src/assets/video/hero-teatro-ucb.mp4 (2.34 MB)
+
+Video Oficial de Fondo de Teatro UCB Plataforma Streaming Teatral:
+https://drive.google.com/file/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy/view?usp=drive_link
+
+Enlace de Inserción / Preview para Reproducción Web:
+https://drive.google.com/file/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy/preview
+
+Enlace de Transmisión Directa CDN (Reproducción Instantánea HTML5):
+https://drive.usercontent.google.com/download?id=1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy&export=download
+
+Enlace Directo de Transmisión Alternativo:
+https://drive.google.com/uc?export=download&id=1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy
+
+Poster de Carga Instantánea:
+https://lh3.googleusercontent.com/d/1sgwrGopvO_UW5Bo4L1pZhkArX7RsNhZy

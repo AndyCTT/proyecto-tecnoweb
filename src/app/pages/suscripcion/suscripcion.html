@@ -1,0 +1,92 @@
+<!-- Programa: src/app/pages/suscripcion/suscripcion.html | Utilidad: Módulo componente de la plataforma Teatro UCB. -->
+<app-header></app-header>
+
+<main class="suscripcion-page">
+  <div class="planes-header">
+    <h1>Planes de Membresía Teatral</h1>
+    <p>Apoya las artes escénicas de la Universidad Católica Boliviana y accede a producciones exclusivas.</p>
+  </div>
+
+  <section class="planes-grid">
+    
+    <div class="plan-card" [class.selected]="planSeleccionado === 'platea'">
+      <h3>Platea Estudiantil</h3>
+      <div class="precio">59 <span class="moneda">BOB / mes</span></div>
+      <p class="desc">Ideal para estudiantes universitarios UCB con correo institucional.</p>
+      <ul class="beneficios">
+        <li>✓ Catálogo estándar completo</li>
+        <li>✓ Calidad Full HD (1080p)</li>
+        <li>✓ Telemetría de reproducción</li>
+      </ul>
+      <button class="btn-seleccionar" (click)="seleccionarPlan('platea', 'Platea Estudiantil (59 BOB / mes)')">Elegir Plan</button>
+    </div>
+
+    
+    <div class="plan-card destacado" [class.selected]="planSeleccionado === 'academico'">
+      <span class="badge-recomendado">RECOMENDADO</span>
+      <h3>Plan Académico Anual</h3>
+      <div class="precio">259 <span class="moneda">BOB / año</span></div>
+      <p class="desc">Acceso ilimitado a estrenos en vivo, detrás de cámaras y material de archivo.</p>
+      <ul class="beneficios">
+        <li>✓ Todas las ventajas de Platea</li>
+        <li>✓ Acceso a obras PPV en vivo</li>
+        <li>✓ Fichas dramatúrgicas en PDF</li>
+        <li>✓ Conversatorios con directores</li>
+      </ul>
+      <button class="btn-seleccionar" (click)="seleccionarPlan('academico', 'Plan Académico Anual (259 BOB / año)')">Elegir Plan</button>
+    </div>
+
+    
+    <div class="plan-card" [class.selected]="planSeleccionado === 'ppv'">
+      <span class="badge-recomendado" style="background:#22c55e;">POR EVENTO</span>
+      <h3>Pase Función PPV</h3>
+      <div class="precio">39 <span class="moneda">BOB / 24 hrs</span></div>
+      <p class="desc">Acceso individual a 1 obra específica sin cargos periódicos durante 24 horas.</p>
+      <ul class="beneficios">
+        <li>✓ Acceso a 1 montaje escénico</li>
+        <li>✓ Sin renovación automática</li>
+        <li>✓ Calidad Full HD 1080p</li>
+      </ul>
+      <button class="btn-seleccionar" (click)="seleccionarPlan('ppv', 'Pase Función PPV (39 BOB / 24 hrs)')">Elegir Plan</button>
+    </div>
+  </section>
+
+  
+  <section class="checkout-section">
+    <h2>Registro y Confirmación de Pago</h2>
+    <div *ngIf="!pagoProcesado; else exitoPago" class="checkout-form">
+      <div class="metodos-pago">
+        <label><input type="radio" name="metodo" [(ngModel)]="metodoPago" value="tarjeta" /> Tarjeta de Crédito/Débito</label>
+        <label><input type="radio" name="metodo" [(ngModel)]="metodoPago" value="qr" /> Transferencia Bancaria QR</label>
+      </div>
+      <button class="btn-pagar" (click)="procesarPago()">Confirmar Membresía ({{ planSeleccionado === 'platea' ? '59' : (planSeleccionado === 'ppv' ? '39' : '259') }} BOB)</button>
+    </div>
+    <ng-template #exitoPago>
+      <div class="alerta-exito">
+        <h3>🎉 ¡Membresía Activada con Éxito!</h3>
+        <p>Tu transacción ha sido procesada correctamente bajo el esquema seguro de Teatro UCB.</p>
+      </div>
+    </ng-template>
+  </section>
+
+  
+  <div class="modal-backdrop" *ngIf="mostrarAlertaSesion" (click)="cerrarAlertaSesion()">
+    <div class="alerta-modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" (click)="cerrarAlertaSesion()">×</button>
+      <div class="alerta-icono">⚠️</div>
+      <h2>Inicio de Sesión Requerido</h2>
+      <div class="alerta-plan-badge">
+        <span>Membresía Seleccionada:</span>
+        <strong>{{ planPendienteNombre }}</strong>
+      </div>
+      <p>Para seleccionar y activar esta membresía, debes ingresar con tu sesión de usuario institucional o personal.</p>
+      <div class="alerta-acciones">
+        <a routerLink="/login" class="btn-alerta-login">🔑 Iniciar Sesión de Usuario</a>
+        <a routerLink="/register" class="btn-alerta-reg">📝 Registrarse</a>
+        <button type="button" class="btn-alerta-cancel" (click)="cerrarAlertaSesion()">Volver a Membresías</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>
